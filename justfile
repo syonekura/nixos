@@ -10,6 +10,12 @@ run: clean build
 clean:
     rm -f *.qcow2
 
+# Garbage collect: drops the ./result root, then user (home-manager) and system generations
+gc:
+    rm -f result
+    nix-collect-garbage -d
+    sudo nix-collect-garbage -d
+
 # Initializes nix repl
 repl:
     nix repl --experimental-features 'nix-command flakes'
